@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pré-visualização — Perfil GitHub flaviojosesantos</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0d1117;
+      --bar: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #14b8a6;
+    }
+    :root[data-theme="light"] {
+      --bg: #f8fafc;
+      --bar: #ffffff;
+      --border: #d1d5db;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+    main {
+      max-width: 960px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    a { display: block; text-decoration: none; }
+    .meta {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <span>flaviojosesantos · pré-visualização local do README</span>
+    </div>
+    <div class="controls">
+      <button id="btn-dark" class="active" type="button">Tema escuro</button>
+      <button id="btn-light" type="button">Tema claro</button>
+      <button id="btn-motion" type="button">Recarregar animações</button>
+    </div>
+  </header>
+
+  <main>
+    <img data-card="header" alt="Header animado" />
+    <img data-card="about" alt="Sobre mim em formato git log" />
+    <img data-card="experience" alt="Experiência profissional" />
+    <img data-card="stack" alt="Stack tecnológica" />
+
+    <div class="row-2">
+      <img data-card="skills" alt="Competências profissionais" />
+      <img data-card="learning" alt="Em aprendizado" />
+    </div>
+
+    <img data-card="education" alt="Formação acadêmica e certificação AWS" />
+
+    <div class="row-2">
+      <img data-card="stats" alt="Estatísticas do GitHub" />
+      <img data-card="languages" alt="Linguagens mais utilizadas" />
+    </div>
+
+    <img data-card="contributions" alt="Histórico de contribuições" />
+
+    <div class="row-3">
+      <a href="https://github.com/flaviojosesantos" target="_blank" rel="noopener noreferrer">
+        <img data-card="link-github" alt="GitHub" />
+      </a>
+      <a href="https://www.linkedin.com/in/flaviojose-santos/" target="_blank" rel="noopener noreferrer">
+        <img data-card="link-linkedin" alt="LinkedIn" />
+      </a>
+      <a href="mailto:flavio00santos.contato@gmail.com">
+        <img data-card="link-email" alt="E-mail" />
+      </a>
+    </div>
+
+    <img data-card="footer" alt="Footer animado" />
+
+    <p class="meta">Simulação aproximada da largura do README do GitHub (960px). Os arquivos finais estão em <code>./profile/cards/</code>.</p>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const btnDark = document.getElementById('btn-dark');
+    const btnLight = document.getElementById('btn-light');
+    const btnMotion = document.getElementById('btn-motion');
+    const imgs = [...document.querySelectorAll('img[data-card]')];
+    let currentTheme = 'dark';
+
+    function applyTheme(theme, cacheBust = false) {
+      currentTheme = theme;
+      root.setAttribute('data-theme', theme);
+      btnDark.classList.toggle('active', theme === 'dark');
+      btnLight.classList.toggle('active', theme === 'light');
+      const suffix = cacheBust ? '?t=' + Date.now() : '';
+      imgs.forEach((img) => {
+        img.src = `./cards/${img.dataset.card}-${theme}.svg${suffix}`;
+      });
+    }
+
+    btnDark.addEventListener('click', () => applyTheme('dark'));
+    btnLight.addEventListener('click', () => applyTheme('light'));
+    btnMotion.addEventListener('click', () => applyTheme(currentTheme, true));
+
+    const initialDark = !window.matchMedia('(prefers-color-scheme: light)').matches;
+    applyTheme(initialDark ? 'dark' : 'light');
+  </script>
+</body>
+</html>

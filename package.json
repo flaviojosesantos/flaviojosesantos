@@ -1,0 +1,22 @@
+{
+  "name": "flaviojosesantos-profile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gerador automatizado de cards SVG animados para o perfil GitHub de Flávio José dos Santos",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs",
+    "preview": "node -e \"import('node:http').then(async ({createServer})=>{const fs=await import('node:fs');const path=await import('node:path');const root=process.cwd();const mime={'.html':'text/html; charset=utf-8','.svg':'image/svg+xml; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.css':'text/css'};createServer((req,res)=>{const urlPath=(req.url||'/').split('?')[0];if(urlPath==='/'){res.writeHead(302,{Location:'/profile/preview.html'});res.end();return;}const filePath=path.resolve(root,'.'+urlPath);if(!filePath.startsWith(root)||!fs.existsSync(filePath)||fs.statSync(filePath).isDirectory()){res.writeHead(404);res.end('Not found');return;}res.writeHead(200,{'Content-Type':mime[path.extname(filePath)]||'application/octet-stream','Cache-Control':'no-store'});fs.createReadStream(filePath).pipe(res);}).listen(4173,'127.0.0.1',()=>console.log('Preview em http://127.0.0.1:4173/profile/preview.html'));})\""
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "sharp": "0.35.6",
+    "simple-icons": "16.41.0",
+    "subset-font": "2.10.0"
+  }
+}

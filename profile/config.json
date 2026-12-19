@@ -1,0 +1,214 @@
+{
+  "profile": {
+    "username": "flaviojosesantos",
+    "shortName": "FLAVIO",
+    "fullName": "Flávio José dos Santos",
+    "initials": "FJ",
+    "title": "Análise de Dados & BI | Em formação em Engenharia de Dados",
+    "bio": "Experiência em Análise de Dados, Business Intelligence e Governança de Dados. Atualmente me especializando em Engenharia de Dados.",
+    "location": "São Paulo, Brasil",
+    "goal": "Conquistar minha primeira oportunidade como Engenheiro de Dados Júnior, aproveitando minha experiência profissional em Análise de Dados, Business Intelligence e Governança de Dados.",
+    "avatarPath": "profile/avatar.png"
+  },
+  "about": {
+    "title": "Sobre mim",
+    "subtitle": "git log --graph --oneline",
+    "branch": "HEAD → main",
+    "disclaimer": "Representação visual da trajetória profissional — não corresponde a commits reais do GitHub.",
+    "entries": [
+      {
+        "type": "feat",
+        "message": "em busca da minha primeira oportunidade como Engenheiro de Dados Júnior — Dezembro de 2026.",
+        "isHead": true
+      },
+      {
+        "type": "chore",
+        "message": "aprofundando conhecimentos em pipelines de dados, ETL/ELT e computação em nuvem — 2026.",
+        "isHead": false
+      },
+      {
+        "type": "feat",
+        "message": "contribuindo com Business Intelligence e Governança de Dados no Itaú Unibanco — 2024–2026.",
+        "isHead": false
+      },
+      {
+        "type": "init",
+        "message": "início da minha trajetória profissional na área de dados — 2024.",
+        "isHead": false
+      }
+    ]
+  },
+  "experience": {
+    "title": "Experiência profissional",
+    "items": [
+      {
+        "company": "Itaú Unibanco",
+        "role": "Estagiário em Governança e Estratégia de Dados",
+        "period": "2024–2026",
+        "activities": [
+          "Análise de dados e indicadores de desempenho.",
+          "Desenvolvimento de dashboards gerenciais.",
+          "Acompanhamento de KPIs e KRs.",
+          "Governança e estratégia de dados.",
+          "Utilização de serviços de dados da AWS.",
+          "Apoio à tomada de decisão baseada em dados."
+        ]
+      }
+    ]
+  },
+  "stack": {
+    "title": "Stack tecnológica",
+    "subtitle": "Ferramentas, linguagens e serviços de dados",
+    "rows": [
+      [
+        {
+          "label": "Programação e análise",
+          "items": [
+            { "name": "Python", "slug": "python", "fallbackIcon": "python" },
+            { "name": "SQL", "slug": "sql", "fallbackIcon": "sql" },
+            { "name": "Pandas", "slug": "pandas", "fallbackIcon": "pandas" },
+            { "name": "NumPy", "slug": "numpy", "fallbackIcon": "numpy" }
+          ]
+        },
+        {
+          "label": "Cloud e serviços de dados",
+          "items": [
+            { "name": "AWS", "slug": "amazonwebservices", "fallbackIcon": "aws" },
+            { "name": "Amazon S3", "slug": "amazons3", "fallbackIcon": "s3" },
+            { "name": "AWS Glue", "slug": "awsglue", "fallbackIcon": "glue" },
+            { "name": "Amazon Athena", "slug": "amazonathena", "fallbackIcon": "athena" }
+          ]
+        }
+      ],
+      [
+        {
+          "label": "Business Intelligence",
+          "items": [
+            { "name": "Power BI", "slug": "powerbi", "fallbackIcon": "powerbi" },
+            { "name": "Tableau", "slug": "tableau", "fallbackIcon": "tableau" },
+            { "name": "Amazon QuickSight", "slug": "amazonquicksight", "fallbackIcon": "quicksight" },
+            { "name": "Microsoft Excel", "slug": "microsoftexcel", "fallbackIcon": "excel" }
+          ]
+        },
+        {
+          "label": "Banco de dados",
+          "items": [
+            { "name": "PostgreSQL", "slug": "postgresql", "fallbackIcon": "postgresql" },
+            { "name": "Supabase", "slug": "supabase", "fallbackIcon": "supabase" }
+          ]
+        },
+        {
+          "label": "Ferramentas complementares",
+          "items": [
+            { "name": "Git", "slug": "git", "fallbackIcon": "git" },
+            { "name": "Streamlit", "slug": "streamlit", "fallbackIcon": "streamlit" }
+          ]
+        }
+      ]
+    ]
+  },
+  "skills": {
+    "title": "Competências profissionais",
+    "subtitle": "Experiência prática aplicada",
+    "items": [
+      "Análise de Dados",
+      "Business Intelligence",
+      "Governança de Dados",
+      "Visualização de Dados",
+      "Desenvolvimento de Dashboards",
+      "Indicadores de Desempenho",
+      "Análise Exploratória de Dados",
+      "Computação em Nuvem"
+    ]
+  },
+  "learning": {
+    "title": "Em aprendizado",
+    "subtitle": "Conhecimentos em desenvolvimento",
+    "items": [
+      "Engenharia de Dados",
+      "Pipelines de Dados",
+      "Processos ETL e ELT",
+      "Modelagem de Dados",
+      "Arquitetura de Dados",
+      "Orquestração de Pipelines",
+      "Data Warehousing"
+    ]
+  },
+  "education": {
+    "title": "Formação e certificação",
+    "degree": {
+      "label": "Formação acadêmica",
+      "name": "Bacharelado em Ciência da Computação",
+      "institution": "FECAP — Fundação Escola de Comércio Álvares Penteado"
+    },
+    "certification": {
+      "label": "Certificação",
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services"
+    }
+  },
+  "links": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "@flaviojosesantos",
+      "url": "https://github.com/flaviojosesantos",
+      "icon": "github"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "/in/flaviojose-santos",
+      "url": "https://www.linkedin.com/in/flaviojose-santos/",
+      "icon": "linkedin"
+    },
+    {
+      "id": "email",
+      "label": "E-mail",
+      "handle": "flavio00santos.contato@gmail.com",
+      "url": "mailto:flavio00santos.contato@gmail.com",
+      "icon": "email"
+    }
+  ],
+  "footer": {
+    "command": "git push origin main",
+    "status": "Everything up-to-date."
+  },
+  "themes": {
+    "dark": {
+      "bg": "#0D1117",
+      "cardBg": "#161B22",
+      "surface": "#1C232D",
+      "border": "#30363D",
+      "accent": "#14B8A6",
+      "accentSecondary": "#2DD4BF",
+      "text": "#E6EDF3",
+      "muted": "#8B949E",
+      "levels": ["#1E2630", "#0F4C46", "#0F766E", "#14B8A6", "#2DD4BF"],
+      "avatarLevels": ["#182029", "#0B3230", "#0F4C46", "#0F766E", "#0D9488", "#14B8A6", "#5EEAD4"],
+      "learningAccent": "#5EEAD4",
+      "learningBg": "#132225",
+      "learningBorder": "#2A6F68",
+      "graphColors": ["#14B8A6", "#2DD4BF", "#0D9488", "#5EEAD4"]
+    },
+    "light": {
+      "bg": "#F8FAFC",
+      "cardBg": "#FFFFFF",
+      "surface": "#F1F5F9",
+      "border": "#D1D5DB",
+      "accent": "#0F766E",
+      "accentSecondary": "#0D9488",
+      "text": "#0F172A",
+      "muted": "#64748B",
+      "levels": ["#EEF2F6", "#CCFBF1", "#5EEAD4", "#14B8A6", "#0F766E"],
+      "avatarLevels": ["#F1F5F9", "#CCFBF1", "#99F6E4", "#5EEAD4", "#2DD4BF", "#14B8A6", "#0F766E"],
+      "learningAccent": "#0F766E",
+      "learningBg": "#F0FDFA",
+      "learningBorder": "#5EEAD4",
+      "graphColors": ["#0F766E", "#14B8A6", "#0D9488", "#0E7490"]
+    }
+  },
+  "animation": {
+    "cycleSeconds": 12
+  }
+}

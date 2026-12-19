@@ -1,0 +1,66 @@
+name: Atualizar cards do perfil
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'profile/config.json'
+      - 'profile/avatar.jpg'
+      - 'profile/avatar.png'
+      - 'profile/fetch.mjs'
+      - 'profile/render.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/profile-cards.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update-cards:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Buscar dados do GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node profile/fetch.mjs
+
+      - name: Gerar cards SVG
+        run: node profile/render.mjs
+
+      - name: Commit somente se houver alterações
+        run: |
+          if git diff --quiet -- profile/cards README.md && [ -z "$(git ls-files --others --exclude-standard -- profile/cards README.md)" ]; then
+            echo "Nenhuma alteração nos cards ou README."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/cards README.md
+          if git diff --cached --quiet; then
+            echo "Staging vazio."
+            exit 0
+          fi
+          git commit -m "chore: atualizar cards do perfil"
+          git push
